@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bvco24ebpsios"
+path="res://.godot/imported/8-Bit Jump Sound Effect (Copyright Free) [Y8bSsRVr3Yg]-[AudioTrimmer.com].mp3-d9efbedffd5c81bb95e07d5585ac59c6.mp3str"
+
+[deps]
+
+source_file="res://assets/blur/8-Bit Jump Sound Effect (Copyright Free) [Y8bSsRVr3Yg]-[AudioTrimmer.com].mp3"
+dest_files=["res://.godot/imported/8-Bit Jump Sound Effect (Copyright Free) [Y8bSsRVr3Yg]-[AudioTrimmer.com].mp3-d9efbedffd5c81bb95e07d5585ac59c6.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

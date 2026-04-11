@@ -1,0 +1,630 @@
+[gd_scene load_steps=14 format=3 uid="uid://crlhs7gt21dqr"]
+
+[ext_resource type="Texture2D" uid="uid://m3vc7nir4pdq" path="res://assets/other/card_back.png" id="1_46tgy"]
+[ext_resource type="Script" path="res://redblack.gd" id="2_08stm"]
+[ext_resource type="Script" path="res://high_low.gd" id="4_8xbfq"]
+[ext_resource type="Script" path="res://in_out.gd" id="4_172sb"]
+[ext_resource type="Script" path="res://suit.gd" id="5_7e6hd"]
+[ext_resource type="FontFile" uid="uid://c3i2y3do04pxo" path="res://assets/fonts/LoungeBait-JpVa.ttf" id="6_efgk0"]
+[ext_resource type="AudioStream" uid="uid://d3xocdiam3471" path="res://assets/music/flipcard-91468.mp3" id="7_gfxuv"]
+[ext_resource type="Texture2D" uid="uid://bmg8taax0r0ky" path="res://assets/other/8336946.png" id="7_ksk17"]
+[ext_resource type="AudioStream" uid="uid://dejk50l5ylh83" path="res://assets/music/card-sounds-35956.mp3" id="9_0o786"]
+[ext_resource type="AudioStream" uid="uid://c3vpwk75ot6ah" path="res://assets/music/f1-censor.mp3" id="10_ocjba"]
+
+[sub_resource type="Animation" id="Animation_16j7h"]
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RedBlack/Card1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-128, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RedBlack/Card1:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HighLow/Card2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-48, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HighLow/Card2:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("InOut/Card3:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(40, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("InOut/Card3:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Suit/Card4:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(120, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Suit/Card4:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("btnRed:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("btnBlack:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("cardsfx:playing")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_eubvp"]
+resource_name = "new_animation"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RedBlack/Card1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(8, -352), Vector2(-352, -16)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RedBlack/Card1:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.5708, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HighLow/Card2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(8, -352), Vector2(-112, -16)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HighLow/Card2:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.5708, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("InOut/Card3:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(2, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(8, -352), Vector2(128, -16)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("InOut/Card3:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(2, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.5708, 0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Suit/Card4:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(3.03333, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(8, -352), Vector2(400, -16)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Suit/Card4:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(3.03333, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.5708, 0.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("btnRed:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("btnBlack:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("cardsfx:playing")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3.03333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, true, true, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cesul"]
+_data = {
+"RESET": SubResource("Animation_16j7h"),
+"new_animation": SubResource("Animation_eubvp")
+}
+
+[node name="Main" type="Node2D"]
+
+[node name="ResourcePreloader" type="ResourcePreloader" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -1776.0
+offset_top = 224.0
+offset_right = 1784.0
+offset_bottom = 272.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="Deck" type="Node2D" parent="."]
+visible = false
+
+[node name="CardBack2" type="Sprite2D" parent="."]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(8, -336)
+rotation = 1.5708
+scale = Vector2(5, 5)
+texture = ExtResource("1_46tgy")
+
+[node name="CardBack" type="Sprite2D" parent="."]
+position = Vector2(0, -352)
+rotation = 1.5708
+scale = Vector2(5, 5)
+texture = ExtResource("1_46tgy")
+
+[node name="Suit" type="Node2D" parent="."]
+script = ExtResource("5_7e6hd")
+
+[node name="Card4" type="Sprite2D" parent="Suit"]
+position = Vector2(120, 0)
+scale = Vector2(5, 5)
+texture = ExtResource("1_46tgy")
+
+[node name="InOut" type="Node2D" parent="."]
+script = ExtResource("4_172sb")
+
+[node name="Card3" type="Sprite2D" parent="InOut"]
+position = Vector2(40, 0)
+scale = Vector2(5, 5)
+texture = ExtResource("1_46tgy")
+
+[node name="HighLow" type="Node2D" parent="."]
+script = ExtResource("4_8xbfq")
+
+[node name="Card2" type="Sprite2D" parent="HighLow"]
+position = Vector2(-48, 0)
+scale = Vector2(5, 5)
+texture = ExtResource("1_46tgy")
+
+[node name="RedBlack" type="Node2D" parent="."]
+script = ExtResource("2_08stm")
+
+[node name="Card1" type="Sprite2D" parent="RedBlack"]
+position = Vector2(-128, 0)
+scale = Vector2(5, 5)
+texture = ExtResource("1_46tgy")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="btnRed" type="Button" parent="."]
+visible = false
+offset_left = -136.0
+offset_top = 200.0
+offset_right = -12.0
+offset_bottom = 291.0
+theme_override_fonts/font = ExtResource("6_efgk0")
+theme_override_font_sizes/font_size = 90
+text = "RED"
+
+[node name="btnBlack" type="Button" parent="."]
+visible = false
+offset_left = 24.0
+offset_top = 200.0
+offset_right = 220.0
+offset_bottom = 291.0
+theme_override_fonts/font = ExtResource("6_efgk0")
+theme_override_font_sizes/font_size = 90
+text = "BLACK"
+
+[node name="btnhigh" type="Button" parent="."]
+visible = false
+offset_left = 32.0
+offset_top = 168.0
+offset_right = 264.0
+offset_bottom = 259.0
+theme_override_fonts/font = ExtResource("6_efgk0")
+theme_override_font_sizes/font_size = 90
+text = "HIGHER"
+
+[node name="btnlow" type="Button" parent="."]
+visible = false
+offset_left = -232.0
+offset_top = 168.0
+offset_right = -16.0
+offset_bottom = 259.0
+theme_override_fonts/font = ExtResource("6_efgk0")
+theme_override_font_sizes/font_size = 90
+text = "LOWER"
+
+[node name="btnin" type="Button" parent="."]
+visible = false
+offset_left = -216.0
+offset_top = 168.0
+offset_right = -14.0
+offset_bottom = 259.0
+theme_override_fonts/font = ExtResource("6_efgk0")
+theme_override_font_sizes/font_size = 90
+text = "INSIDE"
+
+[node name="btnout" type="Button" parent="."]
+visible = false
+offset_left = 24.0
+offset_top = 168.0
+offset_right = 287.0
+offset_bottom = 259.0
+theme_override_fonts/font = ExtResource("6_efgk0")
+theme_override_font_sizes/font_size = 90
+text = "OUTSIDE"
+
+[node name="btnRestart" type="Button" parent="."]
+visible = false
+offset_left = -152.0
+offset_top = 352.0
+offset_right = 181.0
+offset_bottom = 443.0
+theme_override_fonts/font = ExtResource("6_efgk0")
+theme_override_font_sizes/font_size = 90
+text = "TRY AGAIN"
+
+[node name="btnH" type="Button" parent="."]
+visible = false
+offset_left = 24.0
+offset_top = 168.0
+offset_right = 256.0
+offset_bottom = 259.0
+theme_override_fonts/font = ExtResource("6_efgk0")
+theme_override_font_sizes/font_size = 60
+text = "HEARTS"
+
+[node name="btnD" type="Button" parent="."]
+visible = false
+offset_left = 288.0
+offset_top = 168.0
+offset_right = 520.0
+offset_bottom = 259.0
+theme_override_fonts/font = ExtResource("6_efgk0")
+theme_override_font_sizes/font_size = 60
+text = "DIAMOND"
+
+[node name="btnS" type="Button" parent="."]
+visible = false
+offset_left = -248.0
+offset_top = 168.0
+offset_right = -20.0
+offset_bottom = 259.0
+theme_override_fonts/font = ExtResource("6_efgk0")
+theme_override_font_sizes/font_size = 60
+text = "SPADES"
+
+[node name="btnC" type="Button" parent="."]
+visible = false
+offset_left = -480.0
+offset_top = 168.0
+offset_right = -284.0
+offset_bottom = 259.0
+theme_override_fonts/font = ExtResource("6_efgk0")
+theme_override_font_sizes/font_size = 60
+text = "CLUBS"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_cesul")
+}
+autoplay = "new_animation"
+
+[node name="HBox" type="HBoxContainer" parent="."]
+offset_left = 456.0
+offset_top = -432.0
+offset_right = 687.0
+offset_bottom = -310.0
+
+[node name="Label" type="Label" parent="HBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_efgk0")
+theme_override_font_sizes/font_size = 90
+text = "BET: "
+
+[node name="lblBet" type="Label" parent="HBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_efgk0")
+theme_override_font_sizes/font_size = 90
+text = "0"
+
+[node name="HBox2" type="HBoxContainer" parent="."]
+offset_left = 416.0
+offset_top = -320.0
+offset_right = 797.0
+offset_bottom = -237.0
+
+[node name="Label" type="Label" parent="HBox2"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_efgk0")
+theme_override_font_sizes/font_size = 90
+text = "WINNINGS: "
+
+[node name="lblWin" type="Label" parent="HBox2"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_efgk0")
+theme_override_font_sizes/font_size = 90
+text = "0"
+
+[node name="btnCashOut" type="Button" parent="."]
+offset_left = -736.0
+offset_top = -368.0
+offset_right = -431.0
+offset_bottom = -277.0
+theme_override_fonts/font = ExtResource("6_efgk0")
+theme_override_font_sizes/font_size = 90
+text = "CASH OUT"
+
+[node name="btnRestart2" type="Button" parent="."]
+visible = false
+offset_left = -192.0
+offset_top = 352.0
+offset_right = 190.0
+offset_bottom = 443.0
+theme_override_fonts/font = ExtResource("6_efgk0")
+theme_override_font_sizes/font_size = 90
+text = "NEW ROUND"
+
+[node name="chips" type="Node2D" parent="."]
+
+[node name="8336946" type="Sprite2D" parent="chips"]
+visible = false
+position = Vector2(-664, -88)
+scale = Vector2(0.328125, 0.328125)
+texture = ExtResource("7_ksk17")
+
+[node name="8336947" type="Sprite2D" parent="chips"]
+visible = false
+position = Vector2(-664, -100)
+scale = Vector2(0.328125, 0.328125)
+texture = ExtResource("7_ksk17")
+
+[node name="8336948" type="Sprite2D" parent="chips"]
+visible = false
+position = Vector2(-664, -112)
+rotation = 0.92769
+scale = Vector2(0.328125, 0.328125)
+texture = ExtResource("7_ksk17")
+
+[node name="8336949" type="Sprite2D" parent="chips"]
+visible = false
+position = Vector2(576, 256)
+rotation = -0.437281
+scale = Vector2(0.328125, 0.328125)
+texture = ExtResource("7_ksk17")
+
+[node name="8336950" type="Sprite2D" parent="chips"]
+visible = false
+position = Vector2(704, 432)
+rotation = 1.26092
+scale = Vector2(0.328125, 0.328125)
+texture = ExtResource("7_ksk17")
+
+[node name="8336953" type="Sprite2D" parent="chips"]
+visible = false
+position = Vector2(-842.407, -90.4066)
+rotation = -1.92977
+scale = Vector2(0.328125, 0.328125)
+texture = ExtResource("7_ksk17")
+
+[node name="8336954" type="Sprite2D" parent="chips"]
+visible = false
+position = Vector2(-842.407, -102.407)
+rotation = -1.92977
+scale = Vector2(0.328125, 0.328125)
+texture = ExtResource("7_ksk17")
+
+[node name="8336955" type="Sprite2D" parent="chips"]
+visible = false
+position = Vector2(-842.407, -114.407)
+rotation = -1.00208
+scale = Vector2(0.328125, 0.328125)
+texture = ExtResource("7_ksk17")
+
+[node name="8336956" type="Sprite2D" parent="chips"]
+visible = false
+position = Vector2(-562.928, 141.072)
+rotation = 0.57774
+scale = Vector2(0.328125, 0.328125)
+texture = ExtResource("7_ksk17")
+
+[node name="8336957" type="Sprite2D" parent="chips"]
+visible = false
+position = Vector2(-562.928, 129.072)
+rotation = 0.57774
+scale = Vector2(0.328125, 0.328125)
+texture = ExtResource("7_ksk17")
+
+[node name="8336951" type="Sprite2D" parent="chips"]
+visible = false
+position = Vector2(-761.577, 130.423)
+rotation = -0.70637
+scale = Vector2(0.328125, 0.328125)
+texture = ExtResource("7_ksk17")
+
+[node name="8336952" type="Sprite2D" parent="chips"]
+visible = false
+position = Vector2(-761.577, 118.423)
+rotation = -0.70637
+scale = Vector2(0.328125, 0.328125)
+texture = ExtResource("7_ksk17")
+
+[node name="8336958" type="Sprite2D" parent="chips"]
+visible = false
+position = Vector2(-761.577, 106.423)
+rotation = 0.22132
+scale = Vector2(0.328125, 0.328125)
+texture = ExtResource("7_ksk17")
+
+[node name="cardsfx" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_gfxuv")
+volume_db = 2.971
+
+[node name="cardsfx2" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_0o786")
+volume_db = 2.971
+
+[node name="cardsfx4" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_gfxuv")
+volume_db = 2.971
+
+[node name="CO" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("10_ocjba")
+volume_db = 2.971

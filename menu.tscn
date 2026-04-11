@@ -1,0 +1,190 @@
+[gd_scene load_steps=6 format=3 uid="uid://b1tmbincuxba5"]
+
+[ext_resource type="Script" path="res://menu.gd" id="1_2t5r8"]
+[ext_resource type="Texture2D" uid="uid://bmg8taax0r0ky" path="res://assets/other/8336946.png" id="2_cdq4n"]
+[ext_resource type="Texture2D" uid="uid://m3vc7nir4pdq" path="res://assets/other/card_back.png" id="2_d11g0"]
+[ext_resource type="FontFile" uid="uid://c3i2y3do04pxo" path="res://assets/fonts/LoungeBait-JpVa.ttf" id="3_g7ru8"]
+[ext_resource type="AudioStream" uid="uid://comxlju00vv2u" path="res://assets/music/error-08-206492.mp3" id="5_3yamk"]
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -81.0
+offset_top = -67.0
+offset_right = -81.0
+offset_bottom = -67.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2t5r8")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -3439.0
+offset_top = -873.0
+offset_right = 3345.0
+offset_bottom = 1158.0
+color = Color(0.298039, 0, 0, 1)
+
+[node name="CardBack" type="Sprite2D" parent="ColorRect"]
+position = Vector2(3544, 1040)
+rotation = 0.445582
+scale = Vector2(13.2493, 14.391)
+texture = ExtResource("2_d11g0")
+
+[node name="8336947" type="Sprite2D" parent="ColorRect"]
+position = Vector2(913, -209)
+rotation = -1.21058
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="8336946" type="Sprite2D" parent="Node2D"]
+position = Vector2(841, 591)
+rotation = -0.448369
+texture = ExtResource("2_cdq4n")
+
+[node name="8336948" type="Sprite2D" parent="Node2D"]
+position = Vector2(-631, 583)
+rotation = 0.537018
+texture = ExtResource("2_cdq4n")
+
+[node name="8336947" type="Sprite2D" parent="Node2D"]
+position = Vector2(977, -265)
+rotation = -1.21058
+texture = ExtResource("2_cdq4n")
+
+[node name="8336949" type="Sprite2D" parent="Node2D"]
+position = Vector2(-727, -249)
+rotation = -2.44934
+texture = ExtResource("2_cdq4n")
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -1319.0
+offset_top = -545.0
+offset_right = 1521.0
+offset_bottom = 911.0
+color = Color(0.226707, 0.226707, 0.226707, 0.639216)
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 2
+offset_left = -39.0
+offset_top = -145.0
+offset_right = 271.0
+offset_bottom = -39.0
+theme_override_fonts/font = ExtResource("3_g7ru8")
+theme_override_font_sizes/font_size = 90
+text = "MONEY: "
+
+[node name="lblMoney" type="Label" parent="."]
+layout_mode = 2
+offset_left = 153.0
+offset_top = -145.0
+offset_right = 181.0
+offset_bottom = -39.0
+theme_override_fonts/font = ExtResource("3_g7ru8")
+theme_override_font_sizes/font_size = 90
+text = "0"
+
+[node name="btn100" type="Button" parent="."]
+layout_mode = 2
+offset_left = -407.0
+offset_top = -25.0
+offset_right = -96.0
+offset_bottom = 66.0
+theme_override_fonts/font = ExtResource("3_g7ru8")
+theme_override_font_sizes/font_size = 90
+text = "100"
+
+[node name="btn500" type="Button" parent="."]
+layout_mode = 2
+offset_left = -47.0
+offset_top = -25.0
+offset_right = 264.0
+offset_bottom = 66.0
+theme_override_fonts/font = ExtResource("3_g7ru8")
+theme_override_font_sizes/font_size = 90
+text = "500"
+
+[node name="btn1000" type="Button" parent="."]
+layout_mode = 2
+offset_left = 314.0
+offset_top = -28.0
+offset_right = 625.0
+offset_bottom = 63.0
+theme_override_fonts/font = ExtResource("3_g7ru8")
+theme_override_font_sizes/font_size = 90
+text = "1000"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 2
+offset_left = 17.0
+offset_top = 231.0
+offset_right = 216.0
+offset_bottom = 353.0
+theme_override_fonts/font = ExtResource("3_g7ru8")
+theme_override_font_sizes/font_size = 90
+text = "BET: "
+
+[node name="btnAll" type="Button" parent="."]
+layout_mode = 2
+offset_left = -47.0
+offset_top = 111.0
+offset_right = 264.0
+offset_bottom = 225.0
+theme_override_fonts/font = ExtResource("3_g7ru8")
+theme_override_font_sizes/font_size = 90
+text = "ALL IN"
+
+[node name="lblBet" type="Label" parent="."]
+layout_mode = 2
+offset_left = 153.0
+offset_top = 231.0
+offset_right = 187.0
+offset_bottom = 337.0
+theme_override_fonts/font = ExtResource("3_g7ru8")
+theme_override_font_sizes/font_size = 90
+text = "0"
+
+[node name="btnPlaceBet" type="Button" parent="."]
+layout_mode = 2
+offset_left = -47.0
+offset_top = 351.0
+offset_right = 264.0
+offset_bottom = 465.0
+theme_override_fonts/font = ExtResource("3_g7ru8")
+theme_override_font_sizes/font_size = 90
+text = "PLACE BET"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(105, 215)
+
+[node name="lblError" type="Label" parent="."]
+layout_mode = 0
+offset_left = -263.0
+offset_top = 487.0
+offset_right = 496.0
+offset_bottom = 702.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_g7ru8")
+theme_override_font_sizes/font_size = 90
+text = "You stupid or something...
+Place a bet "
+horizontal_alignment = 1
+
+[node name="error" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_3yamk")
+
+[node name="btnback" type="Button" parent="."]
+layout_mode = 0
+offset_left = 633.0
+offset_top = 527.0
+offset_right = 944.0
+offset_bottom = 657.0
+theme_override_fonts/font = ExtResource("3_g7ru8")
+theme_override_font_sizes/font_size = 90
+text = "BACK"

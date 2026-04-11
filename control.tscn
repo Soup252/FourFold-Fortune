@@ -1,0 +1,768 @@
+[gd_scene load_steps=25 format=3 uid="uid://cv6qagtrcwei6"]
+
+[ext_resource type="Script" path="res://control.gd" id="1_apy4w"]
+[ext_resource type="Texture2D" uid="uid://bmxexe0rnyfme" path="res://assets/other/card_empty.png" id="1_vr8u7"]
+[ext_resource type="FontFile" uid="uid://c3i2y3do04pxo" path="res://assets/fonts/LoungeBait-JpVa.ttf" id="2_fnqe6"]
+[ext_resource type="Texture2D" uid="uid://q6wd1t7ruwl1" path="res://assets/blur/SpinDashSprite.png" id="4_ueu5t"]
+[ext_resource type="Texture2D" uid="uid://bmh7gjtsb27r2" path="res://assets/blur/pixilart-sprite (5).png" id="4_x55h7"]
+[ext_resource type="Texture2D" uid="uid://c8ago17tu0ds8" path="res://assets/blur/Look_up.png" id="5_54aqi"]
+[ext_resource type="Texture2D" uid="uid://b73fa7wai5tto" path="res://assets/blur/pixilart-sprite (4).png" id="6_nid4s"]
+[ext_resource type="AudioStream" uid="uid://bvco24ebpsios" path="res://assets/blur/8-Bit Jump Sound Effect (Copyright Free) [Y8bSsRVr3Yg]-[AudioTrimmer.com].mp3" id="8_40lyc"]
+[ext_resource type="Texture2D" uid="uid://b02iyvlhmfpxj" path="res://assets/blur/collection-set-of-retro-game-8-bit-line-pixel-speech-bubble-balloon-black-and-white-color-with-shadow-flat-design-illustration-vector-removebg-preview.png" id="8_xubvx"]
+[ext_resource type="FontFile" uid="uid://drqlnm37lmhho" path="res://assets/blur/BoldPixels.ttf" id="9_m25a1"]
+[ext_resource type="Texture2D" uid="uid://bmg8taax0r0ky" path="res://assets/other/8336946.png" id="11_qvytn"]
+
+[sub_resource type="Animation" id="Animation_hjo34"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CardEmpty:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CardEmpty:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.313056]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CardEmpty:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(17.2188, 17.5625)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Label:visible_ratio")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Label2:visible_ratio")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Label3:visible_ratio")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Label4:visible_ratio")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Label5:visible_ratio")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Label6:visible_ratio")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("AnimatedSprite2D:animation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"jump"]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("AnimatedSprite2D:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1000, 128)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("AnimatedSprite2D:flip_h")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Collection-set-of-retro-game-8-bit-line-pixel-speech-bubble-balloon-black-and-white-color-with-shadow-flat-design-illustration-vector-removebg-preview:visible")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("message:visible_ratio")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("message:text")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["UHMM...
+HI I'M BLUR, I 
+MIGHT TOOK A
+WRONG TURN SOMEWHERE
+"]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("AnimatedSprite2D/AudioStreamPlayer2D:playing")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("8336946:position")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(836, -316)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("8336946:rotation")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.0783765]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("8336947:position")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-794, 428)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("8336947:rotation")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_31127"]
+resource_name = "new_animation"
+length = 83.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CardEmpty:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.966667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CardEmpty:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.966667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-6.28319, -0.313056]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CardEmpty:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.966667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(17.2188, 17.5625)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Label:visible_ratio")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.966667, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Label2:visible_ratio")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.966667, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Label3:visible_ratio")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.966667, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Label4:visible_ratio")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.966667, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Label5:visible_ratio")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.966667, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Label6:visible_ratio")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.966667, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("AnimatedSprite2D:animation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(60.0333, 60.8667, 61.0333, 63.9265, 64.2333, 65.9667, 67.7333, 77.6, 78.9, 79.1, 79.8333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [&"jump", &"jump", &"run", &"run", &"look", &"run", &"idle", &"run", &"run", &"jump", &"jump"]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("AnimatedSprite2D:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(60.0333, 60.8667, 61.0333, 63.9265, 65.9667, 67.5333, 67.7333, 77.6, 78.9, 79.1, 79.9667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(784, -880), Vector2(784, 232), Vector2(784, 208), Vector2(584, 208), Vector2(584, 208), Vector2(656, 208), Vector2(656, 208), Vector2(656, 208), Vector2(824, 208), Vector2(824, 208), Vector2(1120, 168)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("AnimatedSprite2D:flip_h")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(61.0333, 65.9667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Collection-set-of-retro-game-8-bit-line-pixel-speech-bubble-balloon-black-and-white-color-with-shadow-flat-design-illustration-vector-removebg-preview:visible")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 67.8667, 77.6333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("message:visible_ratio")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(67.8333, 69.1, 71.9, 73.0667, 74.3333, 76.9667, 77.6333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0, 1.0, 1.0, 0.0]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("message:text")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(67.8333, 69.7667, 73.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": ["UHMM...
+HI I'M BLUR, I 
+MIGHT HAVE TOOK A
+WRONG TURN SOMEWHERE
+", "UHMM...
+HI I'M BLUR, I 
+MIGHT HAVE TOOK A
+WRONG TURN SOMEWHERE
+", "I GUESS THAT'S WHY
+WE LEARN FROM OUR
+MISTAKE HEY...
+WELL SEE YEAH"]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("AnimatedSprite2D/AudioStreamPlayer2D:playing")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(60.0333, 79.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, true]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("8336946:position")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 0.966667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1344, -760), Vector2(836, -316)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("8336946:rotation")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-2.38125, -0.0783765]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("8336947:position")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 0.966667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-1536, 936), Vector2(-794, 428)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("8336947:rotation")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 0.966667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.52423, 1.86794]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ranl4"]
+_data = {
+"RESET": SubResource("Animation_hjo34"),
+"new_animation": SubResource("Animation_31127")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_agmi6"]
+atlas = ExtResource("4_x55h7")
+region = Rect2(0, 0, 120, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gqma8"]
+atlas = ExtResource("4_ueu5t")
+region = Rect2(60, 0, 60, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5h5vn"]
+atlas = ExtResource("5_54aqi")
+region = Rect2(0, 0, 120, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l60pj"]
+atlas = ExtResource("6_nid4s")
+region = Rect2(0, 0, 120, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ylrs8"]
+atlas = ExtResource("6_nid4s")
+region = Rect2(120, 0, 120, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gub2f"]
+atlas = ExtResource("6_nid4s")
+region = Rect2(240, 0, 120, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wpe0b"]
+atlas = ExtResource("6_nid4s")
+region = Rect2(360, 0, 120, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tyjqv"]
+atlas = ExtResource("6_nid4s")
+region = Rect2(480, 0, 120, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sxtit"]
+atlas = ExtResource("6_nid4s")
+region = Rect2(600, 0, 120, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e16mt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_agmi6")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gqma8")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5h5vn")
+}],
+"loop": true,
+"name": &"look",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l60pj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ylrs8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gub2f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wpe0b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tyjqv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sxtit")
+}],
+"loop": true,
+"name": &"run",
+"speed": 10.0
+}]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_apy4w")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -3424.0
+offset_top = -1176.0
+offset_right = 3360.0
+offset_bottom = 855.0
+color = Color(0.298039, 0, 0, 1)
+
+[node name="CardEmpty" type="Sprite2D" parent="."]
+rotation = -0.313056
+scale = Vector2(17.2188, 17.5625)
+texture = ExtResource("1_vr8u7")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_ranl4")
+}
+autoplay = "new_animation"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = -80.0
+offset_top = -440.0
+offset_right = 115.0
+offset_bottom = -369.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_fnqe6")
+theme_override_font_sizes/font_size = 60
+text = "HOW TO PLAY:"
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 0
+offset_left = -352.0
+offset_top = -360.0
+offset_right = -157.0
+offset_bottom = -289.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_fnqe6")
+theme_override_font_sizes/font_size = 60
+text = "1) PLACE BET"
+
+[node name="Label3" type="Label" parent="."]
+layout_mode = 0
+offset_left = -320.0
+offset_top = -280.0
+offset_right = 193.0
+offset_bottom = -135.0
+theme_override_colors/font_color = Color(0.666667, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_fnqe6")
+theme_override_font_sizes/font_size = 60
+text = "2) FIRST CARD:
+GUESS WHETHER ITS RED OR BLACK"
+
+[node name="Label4" type="Label" parent="."]
+layout_mode = 0
+offset_left = -296.0
+offset_top = -136.0
+offset_right = 273.0
+offset_bottom = 9.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_fnqe6")
+theme_override_font_sizes/font_size = 60
+text = "3) SECOND CARD:
+GUESS WHETHER ITS HIGHER OR LOWER"
+
+[node name="Label5" type="Label" parent="."]
+layout_mode = 0
+offset_left = -232.0
+offset_top = 16.0
+offset_right = 321.0
+offset_bottom = 235.0
+theme_override_colors/font_color = Color(0.666667, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_fnqe6")
+theme_override_font_sizes/font_size = 60
+text = "4) THIRD CARD:
+GUESS WHETHER ITS IN OR OUT OF THE 
+RANGE OF THE PREVIOUS 2 CARDS"
+
+[node name="Label6" type="Label" parent="."]
+layout_mode = 0
+offset_left = -168.0
+offset_top = 240.0
+offset_right = 345.0
+offset_bottom = 385.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_fnqe6")
+theme_override_font_sizes/font_size = 60
+text = "5)  FORTH CARD:
+GUESS WHAT SUIT THE FINAL CARD "
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="btnback" type="Button" parent="."]
+layout_mode = 0
+offset_left = 552.0
+offset_top = 256.0
+offset_right = 863.0
+offset_bottom = 386.0
+theme_override_fonts/font = ExtResource("2_fnqe6")
+theme_override_font_sizes/font_size = 90
+text = "BACK"
+
+[node name="8336946" type="Sprite2D" parent="."]
+position = Vector2(836, -316)
+rotation = -0.0783765
+scale = Vector2(1.48437, 1.45313)
+texture = ExtResource("11_qvytn")
+
+[node name="8336947" type="Sprite2D" parent="."]
+position = Vector2(-794, 428)
+scale = Vector2(1.53906, 1.51562)
+texture = ExtResource("11_qvytn")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1000, 128)
+sprite_frames = SubResource("SpriteFrames_e16mt")
+animation = &"jump"
+autoplay = "run"
+flip_h = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="AnimatedSprite2D"]
+stream = ExtResource("8_40lyc")
+volume_db = 1.0
+
+[node name="Collection-set-of-retro-game-8-bit-line-pixel-speech-bubble-balloon-black-and-white-color-with-shadow-flat-design-illustration-vector-removebg-preview" type="Sprite2D" parent="."]
+modulate = Color(0.720467, 0.720468, 0.720467, 1)
+self_modulate = Color(1, 1, 1, 0.639216)
+position = Vector2(688, 24)
+scale = Vector2(1.22192, 1.15854)
+texture = ExtResource("8_xubvx")
+
+[node name="message" type="Label" parent="."]
+layout_mode = 0
+offset_left = 528.0
+offset_top = -56.0
+offset_right = 862.0
+offset_bottom = 77.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("9_m25a1")
+theme_override_font_sizes/font_size = 30
+text = "UHMM...
+HI I'M BLUR, I 
+MIGHT TOOK A
+WRONG TURN SOMEWHERE
+"

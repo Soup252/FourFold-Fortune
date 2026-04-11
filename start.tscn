@@ -1,0 +1,106 @@
+[gd_scene load_steps=5 format=3 uid="uid://ch8y4f5snubxa"]
+
+[ext_resource type="Script" path="res://start.gd" id="1_44f7t"]
+[ext_resource type="Texture2D" uid="uid://m3vc7nir4pdq" path="res://assets/other/card_back.png" id="1_pclum"]
+[ext_resource type="Texture2D" uid="uid://bmg8taax0r0ky" path="res://assets/other/8336946.png" id="2_rfb33"]
+[ext_resource type="FontFile" uid="uid://c3i2y3do04pxo" path="res://assets/fonts/LoungeBait-JpVa.ttf" id="4_dr3b1"]
+
+[node name="start" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_44f7t")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -3439.0
+offset_top = -873.0
+offset_right = 3345.0
+offset_bottom = 1158.0
+color = Color(0.298039, 0, 0, 1)
+
+[node name="CardBack" type="Sprite2D" parent="ColorRect"]
+position = Vector2(3544, 1040)
+rotation = 0.445582
+scale = Vector2(13.2493, 14.391)
+texture = ExtResource("1_pclum")
+
+[node name="8336947" type="Sprite2D" parent="ColorRect"]
+position = Vector2(913, -209)
+rotation = -1.21058
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="8336946" type="Sprite2D" parent="Node2D"]
+position = Vector2(841, 591)
+rotation = -0.448369
+texture = ExtResource("2_rfb33")
+
+[node name="8336948" type="Sprite2D" parent="Node2D"]
+position = Vector2(-631, 583)
+rotation = 0.537018
+texture = ExtResource("2_rfb33")
+
+[node name="8336947" type="Sprite2D" parent="Node2D"]
+position = Vector2(977, -265)
+rotation = -1.21058
+texture = ExtResource("2_rfb33")
+
+[node name="8336949" type="Sprite2D" parent="Node2D"]
+position = Vector2(-727, -249)
+rotation = -2.44934
+texture = ExtResource("2_rfb33")
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -1319.0
+offset_top = -545.0
+offset_right = 1521.0
+offset_bottom = 911.0
+color = Color(0.226707, 0.226707, 0.226707, 0.639216)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(105, 215)
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = -32.0
+offset_top = 248.0
+offset_right = 242.0
+offset_bottom = 362.0
+theme_override_fonts/font = ExtResource("4_dr3b1")
+theme_override_font_sizes/font_size = 90
+text = "START"
+
+[node name="Button2" type="Button" parent="."]
+layout_mode = 0
+offset_left = -40.0
+offset_top = 376.0
+offset_right = 259.0
+offset_bottom = 490.0
+theme_override_fonts/font = ExtResource("4_dr3b1")
+theme_override_font_sizes/font_size = 90
+text = "HOW TO PLAY"
+
+[node name="Button3" type="Button" parent="."]
+layout_mode = 0
+offset_left = -16.0
+offset_top = 504.0
+offset_right = 240.0
+offset_bottom = 618.0
+theme_override_fonts/font = ExtResource("4_dr3b1")
+theme_override_font_sizes/font_size = 90
+text = "QUIT"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = -176.0
+offset_top = -32.0
+offset_right = 397.0
+offset_bottom = 109.0
+theme_override_fonts/font = ExtResource("4_dr3b1")
+theme_override_font_sizes/font_size = 120
+text = "FOURFOLD FORTUNE"

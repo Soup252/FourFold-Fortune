@@ -1,0 +1,28 @@
+[gd_scene load_steps=7 format=3 uid="uid://s7fv4qhgj0s1"]
+
+[ext_resource type="Script" path="res://audio_player.gd" id="1_0f58r"]
+[ext_resource type="AudioStream" uid="uid://daix6naifn4a2" path="res://assets/music/allinpushchips-96121.mp3" id="2_ba3dt"]
+[ext_resource type="AudioStream" uid="uid://c5vnthac5eb6n" path="res://assets/music/mixkit-modern-technology-select-3124.wav" id="3_kbtdl"]
+[ext_resource type="AudioStream" uid="uid://ceff8xg0ri5d1" path="res://assets/music/cha-ching-money.mp3" id="4_3pn5y"]
+[ext_resource type="AudioStream" uid="uid://cpn46shl71bkw" path="res://assets/music/misc_soundboard_ti9_crowd_groan.mp3" id="5_xn5f4"]
+[ext_resource type="AudioStream" uid="uid://bt3cisr5ukghw" path="res://assets/music/cheering.mp3" id="6_0s7nr"]
+
+[node name="AudioPlayer" type="AudioStreamPlayer"]
+script = ExtResource("1_0f58r")
+
+[node name="Pbet" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_ba3dt")
+
+[node name="button" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_kbtdl")
+
+[node name="cashsfx" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_3pn5y")
+
+[node name="lose" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_xn5f4")
+volume_db = 2.971
+
+[node name="win" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_0s7nr")
+volume_db = 2.971

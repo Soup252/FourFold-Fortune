@@ -1,0 +1,158 @@
+[gd_scene load_steps=7 format=3 uid="uid://crlhs7gt21dqr"]
+
+[ext_resource type="Texture2D" uid="uid://m3vc7nir4pdq" path="res://card_back.png" id="1_46tgy"]
+[ext_resource type="Script" path="res://redblack.gd" id="2_08stm"]
+[ext_resource type="Script" path="res://high_low.gd" id="4_8xbfq"]
+[ext_resource type="Script" path="res://in_out.gd" id="4_172sb"]
+[ext_resource type="Script" path="res://suit.gd" id="5_7e6hd"]
+
+[sub_resource type="GDScript" id="GDScript_moux6"]
+script/source = "extends Node2D
+
+var full_deck = [
+	\"card_clubs_02\",\"card_clubs_03\",\"card_clubs_04\",\"card_clubs_05\",\"card_clubs_06\",\"card_clubs_07\",\"card_clubs_08\",\"card_clubs_09\",\"card_clubs_A\",\"card_clubs_J\",\"card_clubs_K\",\"card_clubs_Q\",
+	\"card_diamonds_02\",\"card_diamonds_03\",\"card_diamonds_04\",\"card_diamonds_05\",\"card_diamonds_06\",\"card_diamonds_07\",\"card_diamonds_08\",\"card_diamonds_09\",\"card_diamonds_A\",\"card_diamonds_J\",\"card_diamonds_K\",\"card_diamonds_Q\",
+	\"card_hearts_02\",\"card_hearts_03\",\"card_hearts_04\",\"card_hearts_05\",\"card_hearts_06\",\"card_hearts_07\",\"card_hearts_08\",\"card_hearts_09\",\"card_hearts_A\",\"card_hearts_J\",\"card_hearts_K\",\"card_hearts_Q\",
+	\"card_spades_02\",\"card_spades_03\",\"card_spades_04\",\"card_spades_05\",\"card_spades_06\",\"card_spades_07\",\"card_spades_08\",\"card_spades_09\",\"card_spades_A\",\"card_spades_J\",\"card_spades_K\",\"card_spades_Q\"
+]
+
+var current_deck = []
+
+@onready var player = $\"../Player\"
+
+func deal():
+	current_deck = full_deck.duplicate()
+	
+	var playercards =[new_card(),new_card(),new_card(),new_card(),new_card()]
+	
+
+func new_card():
+	var card = current_deck[randi() % current_deck.size()]
+	current_deck.erase(card)
+	return card
+	
+"
+
+[node name="Main" type="Node2D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Deck" type="Node2D" parent="."]
+script = SubResource("GDScript_moux6")
+
+[node name="RedBlack" type="Node2D" parent="."]
+script = ExtResource("2_08stm")
+
+[node name="Card1" type="Sprite2D" parent="RedBlack"]
+position = Vector2(-128, 0)
+texture = ExtResource("1_46tgy")
+
+[node name="HighLow" type="Node2D" parent="."]
+script = ExtResource("4_8xbfq")
+
+[node name="Card2" type="Sprite2D" parent="HighLow"]
+position = Vector2(-48, 0)
+texture = ExtResource("1_46tgy")
+
+[node name="InOut" type="Node2D" parent="."]
+script = ExtResource("4_172sb")
+
+[node name="Card3" type="Sprite2D" parent="InOut"]
+position = Vector2(40, 0)
+texture = ExtResource("1_46tgy")
+
+[node name="Suit" type="Node2D" parent="."]
+script = ExtResource("5_7e6hd")
+
+[node name="Card4" type="Sprite2D" parent="Suit"]
+position = Vector2(120, 0)
+texture = ExtResource("1_46tgy")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(3, 3)
+
+[node name="btnRed" type="Button" parent="."]
+offset_left = -48.0
+offset_top = 72.0
+offset_right = -9.0
+offset_bottom = 103.0
+text = "RED"
+
+[node name="btnBlack" type="Button" parent="."]
+offset_left = 8.0
+offset_top = 72.0
+offset_right = 67.0
+offset_bottom = 103.0
+text = "BLACK"
+
+[node name="btnhigh" type="Button" parent="."]
+visible = false
+offset_left = -72.0
+offset_top = 72.0
+offset_right = -4.0
+offset_bottom = 103.0
+text = "HIGHER"
+
+[node name="btnlow" type="Button" parent="."]
+visible = false
+offset_left = 8.0
+offset_top = 72.0
+offset_right = 72.0
+offset_bottom = 103.0
+text = "LOWER"
+
+[node name="btnin" type="Button" parent="."]
+visible = false
+offset_left = -72.0
+offset_top = 72.0
+offset_right = -4.0
+offset_bottom = 103.0
+text = "INSIDE"
+
+[node name="btnout" type="Button" parent="."]
+visible = false
+offset_left = 8.0
+offset_top = 72.0
+offset_right = 84.0
+offset_bottom = 103.0
+text = "OUTSIDE"
+
+[node name="btnRestart" type="Button" parent="."]
+visible = false
+offset_left = -48.0
+offset_top = 88.0
+offset_right = 47.0
+offset_bottom = 119.0
+text = "NEW GAME"
+
+[node name="btnH" type="Button" parent="."]
+visible = false
+offset_left = 88.0
+offset_top = 72.0
+offset_right = 156.0
+offset_bottom = 103.0
+text = "HEARTS"
+
+[node name="btnD" type="Button" parent="."]
+visible = false
+offset_left = -176.0
+offset_top = 72.0
+offset_right = -80.0
+offset_bottom = 103.0
+text = "DIAMONDS"
+
+[node name="btnS" type="Button" parent="."]
+visible = false
+offset_left = 8.0
+offset_top = 72.0
+offset_right = 75.0
+offset_bottom = 103.0
+text = "SPADES"
+
+[node name="btnC" type="Button" parent="."]
+visible = false
+offset_left = -64.0
+offset_top = 72.0
+offset_right = -5.0
+offset_bottom = 103.0
+text = "CLUBS"
